@@ -1,0 +1,471 @@
+
+/* ===== GLOBAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --dark-brown: #3e2723;
+    --wood-brown: #795548;
+    --light-brown: #a47148;
+    --cream: #fff8ed;
+    --soft-cream: #f5e8d5;
+    --gold: #d6a354;
+    --white: #ffffff;
+    --shadow: 0 5px 20px rgba(62, 39, 35, 0.15);
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--cream);
+    background-image:
+        linear-gradient(
+            rgba(255, 248, 237, 0.88),
+            rgba(255, 248, 237, 0.88)
+        ),
+        url("image/Wodden Crafts-0.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--dark-brown);
+    line-height: 1.6;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+    background: var(--dark-brown);
+    color: var(--white);
+    text-align: center;
+    padding: 18px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--gold);
+    transform: translateY(-3px);
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(
+        135deg,
+        var(--dark-brown),
+        var(--wood-brown)
+    );
+    color: var(--white);
+    text-align: center;
+    padding: 65px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+header .site-title {
+    color: var(--gold);
+    font-size: 48px;
+}
+
+header p {
+    font-size: 18px;
+    color: var(--soft-cream);
+}
+
+/* ===== SECTIONS ===== */
+section {
+    padding: 45px 25px;
+}
+
+h2, h3 {
+    color: var(--dark-brown);
+    text-align: center;
+    margin: 15px 0 25px;
+}
+
+h2 {
+    font-size: 30px;
+}
+
+#home h2,
+#crafts h2 {
+    display: inline-block;
+    padding: 8px 18px;
+    background: var(--dark-brown);
+    color: var(--gold);
+    border-radius: 8px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+h3 {
+    font-size: 22px;
+}
+
+p {
+    text-align: center;
+    font-size: 20px;
+}
+
+#home ul,
+#about ul {
+    max-width: 700px;
+    margin: 20px auto 0;
+    text-align: left;
+    list-style-position: inside;
+}
+
+#home li,
+#about li {
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+    background: rgba(245, 232, 213, 0.95);
+    text-align: center;
+    padding: 55px 20px;
+}
+
+/* ===== ABOUT SECTION ===== */
+.about {
+    background: rgba(255, 248, 237, 0.95);
+    text-align: center;
+}
+
+.about-box {
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+#about .box {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    max-width: 700px;
+    margin: 30px auto 0;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid #ead9c3;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+#about .box h3 {
+    grid-column: 1 / -1;
+    margin: 0 0 4px;
+}
+
+#about .value-card {
+    padding: 14px;
+    background: var(--soft-cream);
+    border: 1px solid #ead9c3;
+    border-radius: 8px;
+    text-align: left;
+}
+
+#about .value-card h4 {
+    margin-bottom: 8px;
+    color: var(--wood-brown);
+    font-size: 18px;
+    text-align: center;
+}
+
+#about .value-card ul {
+    max-width: none;
+    margin: 0;
+    padding-left: 20px;
+    list-style-position: outside;
+}
+
+#about .value-card li {
+    margin-bottom: 6px;
+    font-size: 15px;
+}
+
+/* ===== GRID CONTAINER ===== */
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ===== PRODUCT CARDS ===== */
+.card {
+    background: var(--white);
+    padding: 15px;
+    text-align: center;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: all 0.35s ease;
+    border: 1px solid #ead9c3;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 28px rgba(62, 39, 35, 0.25);
+    border-color: var(--gold);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.06);
+}
+
+.card h3 {
+    margin: 15px 0 8px;
+    color: var(--wood-brown);
+}
+
+.card p {
+    color: #6d6259;
+    margin-bottom: 10px;
+}
+
+/* ===== BUTTONS ===== */
+button {
+    background: var(--wood-brown);
+    color: var(--white);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    background: var(--dark-brown);
+    color: var(--gold);
+    transform: scale(1.05);
+    box-shadow: var(--shadow);
+}
+
+/* ===== SHOPPING CART ===== */
+.cart {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1100;
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(234, 217, 195, 0.8);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(12px);
+    opacity: 0.85;
+}
+
+#cart-items {
+    max-width: 700px;
+    margin: 0 auto 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0;
+    padding: 12px 14px;
+    background: rgba(245, 232, 213, 0.78);
+    border: 1px solid #ead9c3;
+    border-radius: 8px;
+    text-align: left;
+}
+
+/* ===== CONTACT SECTION ===== */
+.contact h2 {
+    font-size: 34px;
+}
+
+.contact h3 {
+    font-size: 26px;
+}
+
+.contact p {
+    font-size: 22px;
+}
+
+.contact-box {
+    background: var(--white);
+    padding: 25px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-6px);
+    background: var(--soft-cream);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    background: var(--dark-brown);
+    color: var(--white);
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+footer a:hover {
+    color: var(--white);
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 900px) {
+    .container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    header .site-title {
+        font-size: 40px;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: 12px 5px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 14px;
+    }
+
+    header {
+        padding: 40px 15px;
+    }
+
+    header .site-title {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 30px 15px;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .card img {
+        height: 220px;
+    }
+
+    .cart-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cart {
+        right: 12px;
+        bottom: 12px;
+        max-height: 55vh;
+    }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+body {
+    text-align: center;
+}
+
+/* Navigation */
+nav {
+    text-align: center;
+}
+
+/* Header */
+header {
+    text-align: center;
+}
+
+/* All sections */
+section {
+    text-align: center;
+}
+
+section {
+    text-align: center;
+}
+
+/* Headings */
+h1, h2, h3 {
+    text-align: center;
+}
+
+/* Paragraphs */
+p {
+    text-align: center;
+}
+
+/* Craft cards */
+.card {
+    text-align: center;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+}
